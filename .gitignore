@@ -1,0 +1,10 @@
+# Build output of scripts/build.ps1 is cached outside the repository.
+*.exe
+*.pdb
+
+# Local scratch
+node_modules/
+_bench/
+*.log
+.DS_Store
+Thumbs.db

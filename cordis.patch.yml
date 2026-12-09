@@ -1,0 +1,4 @@
+- insert:
+    - id: screen-control
+      name: dsh-screen-control
+      config: {}

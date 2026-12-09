@@ -1,0 +1,42 @@
+{
+  "name": "dsh-screen-control",
+  "version": "1.1.0",
+  "type": "module",
+  "license": "MIT",
+  "description": "Screen control for DeepSeek Harness: capture the desktop, drive the real mouse and keyboard, manage windows and the clipboard on Windows. Zero runtime dependencies.",
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "computer-use",
+    "screen-capture",
+    "automation",
+    "windows",
+    "plugin"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "scripts/desktop.cs",
+    "scripts/desktop.ps1",
+    "scripts/build.ps1",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "README.zh-CN.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build.ps1"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}
