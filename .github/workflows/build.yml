@@ -1,0 +1,54 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Show toolchain
+        shell: pwsh
+        run: |
+          "PowerShell $($PSVersionTable.PSVersion)"
+          $csc = "$env:SystemRoot\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
+          if (-not (Test-Path $csc)) { throw "csc.exe is missing on this runner" }
+          "csc $((Get-Item $csc).VersionInfo.FileVersion)"
+          "node $(node --version)"
+
+      - name: Compile the native host
+        shell: pwsh
+        run: |
+          $out = Join-Path $env:RUNNER_TEMP 'host'
+          & ./scripts/build.ps1 -OutputDir $out
+          $exe = Join-Path $out 'dsh-screen-control.exe'
+          if (-not (Test-Path $exe)) { throw 'the compiler produced no host executable' }
+          'host: {0:N0} bytes' -f (Get-Item $exe).Length
+
+      - name: Check the plugin entry parses as an ES module
+        shell: pwsh
+        run: |
+          $copy = Join-Path $env:RUNNER_TEMP 'index.mjs'
+          Copy-Item index.js $copy
+          node --check $copy
+          'index.js parses cleanly'
+
+      - name: Validate the bundle manifest
+        shell: pwsh
+        run: |
+          $pkg = Get-Content package.json -Raw | ConvertFrom-Json
+          if ($pkg.name -ne 'dsh-screen-control') { throw "unexpected package name: $($pkg.name)" }
+          if (-not (Test-Path $pkg.dsh.bundle.patch)) { throw "patch file is missing: $($pkg.dsh.bundle.patch)" }
+          foreach ($entry in $pkg.files) {
+            $matched = Get-ChildItem -Path $entry -ErrorAction SilentlyContinue
+            if (-not $matched) { throw "files entry does not exist: $entry" }
+          }
+          "manifest ok: $($pkg.name)@$($pkg.version), $($pkg.files.Count) file patterns"

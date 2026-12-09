@@ -1,5 +1,7 @@
 # dsh-screen-control
 
+[![build](https://github.com/qzc1314/dsh-screen-control/actions/workflows/build.yml/badge.svg)](https://github.com/qzc1314/dsh-screen-control/actions/workflows/build.yml)
+
 Screen control for [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness): let any
 conversation **see the screen** and drive the **real mouse and keyboard** on Windows.
 
