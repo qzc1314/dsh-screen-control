@@ -4,6 +4,14 @@
   "type": "module",
   "license": "MIT",
   "description": "Screen control for DeepSeek Harness: capture the desktop, drive the real mouse and keyboard, manage windows and the clipboard on Windows. Zero runtime dependencies.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/qzc1314/dsh-screen-control.git"
+  },
+  "homepage": "https://github.com/qzc1314/dsh-screen-control#readme",
+  "bugs": {
+    "url": "https://github.com/qzc1314/dsh-screen-control/issues"
+  },
   "keywords": [
     "dsh",
     "deepseek-harness",
